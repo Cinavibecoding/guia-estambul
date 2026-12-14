@@ -187,13 +187,22 @@
       margin: 0 auto;
       padding: 10px 14px;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
     }
 
-    .tabs-inner::-webkit-scrollbar { display: none; }
+    @media (max-width: 640px) {
+      .tabs-inner {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .tab-btn {
+        font-size: 0.84rem;
+        padding: 8px 11px;
+        gap: 5px;
+      }
+    }
 
     .tab-btn {
       flex: 0 0 auto;
@@ -608,8 +617,86 @@
     .summary-breakdown {
       list-style: none;
       margin-bottom: 18px;
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
+    }
+
+    @media (max-width: 860px) {
+      .summary-card {
+        position: static;
+      }
+      .summary-breakdown {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+
+    /* Mobile floating budget bar (iPhone friendly) */
+    .mobile-budget-bar {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-budget-bar {
+        position: fixed;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        z-index: 60;
+        background: var(--cobalt-deep);
+        color: #FFFFFF;
+        border: 1.5px solid rgba(252, 233, 197, 0.35);
+        border-radius: 16px;
+        padding: 12px 14px;
+        box-shadow: 0 12px 30px rgba(8, 38, 71, 0.36);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+      .mobile-budget-bar.hidden {
+        transform: translateY(120%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mbb-info {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+      .mbb-label {
+        font-size: 0.74rem;
+        color: #BAE4EA;
+        font-weight: 700;
+      }
+      .mbb-price {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #FFFFFF;
+      }
+      .mbb-usd {
+        font-size: 0.78rem;
+        color: #FCE9C5;
+        font-weight: 600;
+      }
+      .mbb-btn {
+        background: #25D366;
+        color: #092B16;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      body {
+        padding-bottom: 78px;
+      }
     }
 
     .summary-breakdown li {
@@ -844,13 +931,26 @@
     .link-btn.ig:hover { background: #FAE0EC; }
 
     /* COMPARISON TABLE */
+    .table-hint {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin: 22px 0 6px;
+    }
+
+    @media (max-width: 720px) {
+      .table-hint { display: block; }
+    }
+
     .table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
-      margin-top: 24px;
+      margin-top: 10px;
     }
 
     table {
@@ -872,10 +972,20 @@
       padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      background: #FFFFFF;
     }
 
     tr:last-child td { border-bottom: none; }
     tr:nth-child(even) td { background: #FAFCFE; }
+
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      box-shadow: 2px 0 8px rgba(14, 59, 104, 0.08);
+    }
+
+    th:first-child { z-index: 3; }
 
     /* PLACES FILTER & GRID */
     .filter-bar {
@@ -971,9 +1081,17 @@
     /* MAYO / ITINERARY */
     .may-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-bottom: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .may-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .may-grid { grid-template-columns: 1fr; }
     }
 
     .may-stat {
@@ -1280,16 +1398,16 @@
   <nav class="tabs-bar" aria-label="Secciones de la guía">
     <div class="tabs-inner" role="tablist">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="calculadora">
-        🧮 Presupuesto y Pagos
+        🧮 Presupuesto
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="empresas">
-        🏢 Empresas en Español
+        🏢 Empresas ES
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="lugares">
-        🕌 Qué Visitar y Precios
+        🕌 Qué Visitar
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="mayo">
-        🌷 Plan 21–26 de Mayo
+        🌷 21–26 Mayo
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="ahorro">
         🛡️ Ahorro y Seguridad
@@ -1340,7 +1458,7 @@
         </div>
 
         <!-- Sticky summary -->
-        <aside class="summary-card" aria-live="polite">
+        <aside class="summary-card" id="summaryCard" aria-live="polite">
           <div class="summary-header">
             <h3>Tu estimado</h3>
             <span class="summary-people-badge" id="summaryPeopleLabel">2 personas</span>
@@ -1565,6 +1683,7 @@
       </div>
 
       <!-- Quick comparison table -->
+      <p class="table-hint">👆 Desliza la tabla hacia los lados para comparar columnas →</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1806,6 +1925,15 @@
       Los precios pueden variar ligeramente según fecha exacta y tipo de cambio.
     </p>
   </footer>
+
+  <div class="mobile-budget-bar" id="mobileBudgetBar" aria-live="polite">
+    <div class="mbb-info">
+      <span class="mbb-label" id="mbbLabel">Estimado (2 personas)</span>
+      <span class="mbb-price" id="mbbEur">€166 – €240</span>
+      <span class="mbb-usd" id="mbbUsd">≈ $181 – $262 USD</span>
+    </div>
+    <button type="button" class="mbb-btn" id="mbbJump">Ver resumen ↓</button>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2130,9 +2258,20 @@
     let selectedIds = new Set(PRESETS.economico);
 
     // ==================== TABS ====================
+    let activeTab = 'calculadora';
+    let summaryInView = false;
+
+    function refreshMobileBar() {
+      const bar = document.getElementById('mobileBudgetBar');
+      if (!bar) return;
+      const show = activeTab === 'calculadora' && !summaryInView;
+      bar.classList.toggle('hidden', !show);
+    }
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
+        activeTab = target;
         document.querySelectorAll('.tab-btn').forEach(b => {
           b.classList.toggle('active', b === btn);
           b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
@@ -2140,8 +2279,21 @@
         document.querySelectorAll('.tab-panel').forEach(panel => {
           panel.classList.toggle('active', panel.id === 'tab-' + target);
         });
+        refreshMobileBar();
         window.scrollTo({ top: document.querySelector('.tabs-bar').offsetTop - 4, behavior: 'smooth' });
       });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        summaryInView = entries[0].isIntersecting;
+        refreshMobileBar();
+      }, { threshold: 0.15 });
+      obs.observe(document.getElementById('summaryCard'));
+    }
+
+    document.getElementById('mbbJump').addEventListener('click', () => {
+      document.getElementById('summaryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     // ==================== CALCULATOR RENDER ====================
@@ -2241,6 +2393,12 @@
       document.getElementById('totalEurRange').textContent = eurText;
       document.getElementById('totalUsdRange').textContent = usdText;
       document.getElementById('perPersonText').textContent = perText;
+
+      // Update mobile floating bar
+      document.getElementById('mbbLabel').textContent =
+        people === 1 ? 'Estimado (1 persona)' : `Estimado (${people} personas)`;
+      document.getElementById('mbbEur').textContent = eurText;
+      document.getElementById('mbbUsd').textContent = usdText;
     }
 
     function buildSummaryMessage() {
